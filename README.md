@@ -22,9 +22,9 @@ I designed a 7.5 GHz phased-array antenna in **Ansys HFSS**, placed it on roofto
 
 | | Result |
 |---|---|
-| 🎯 **AI beam selection** (streets never seen in training) | **96 %** best beam found with **6.4× fewer** beam measurements, **0.07 dB** average loss |
+| 🎯 **AI beam selection** (streets never seen in training, within the serving sector) | **96 %** best beam found with **6.4× fewer** narrow-beam measurements in that sector, **0.07 dB** average loss |
 | 📡 **7.5 GHz (FR3) vs today's 3.6 GHz** | **70 %** vs 68 % of streets above 20 dB SINR, with **2×** the bandwidth |
-| 🧪 **Real antenna vs textbook antenna** | changes the best beam for **12 %** of users; the textbook-trained AI loses **3.3 points** |
+| 🧪 **Real antenna vs textbook antenna** | same serving sector: best beam changes for **4.3 %** of users; keeping the textbook-optimal beam costs **> 1 dB for 3.3 %** of held-out users (99th pct **7.8 dB**) |
 | 🛡️ **Radome effect (HFSS)** | only **−0.8 dB** of gain, but the matched scan range shrinks from **±45° to ±28°** |
 
 > All results are **simulation**: full-wave EM for the antenna and ray tracing for the city. There is no hardware and there are no field measurements. Assumptions and limits are listed below.
@@ -115,6 +115,8 @@ Train / test split is **by street segment**: 6,009 training users, 1,921 test us
 
 <p align="center"><img src="06_figures/fig3_beam_ai.png" width="800" alt="Beam selection accuracy vs overhead"></p>
 
+**Scope of the overhead claim:** the serving sector is chosen first (here from exhaustive narrow-beam powers in the simulator), and the predictor is told which sector serves. The 10-vs-64 comparison is therefore *within an already identified sector*. It is not an end-to-end initial-access overhead.
+
 Position-only methods look fine on average but **fail in the tail** (9–16 dB at the 95th percentile): users a few metres apart can have different best beams once a building edge blocks the direct path.
 
 ### 4 · Textbook antenna vs real antenna (MLP, 8 wide beams in, top-1)
@@ -129,9 +131,21 @@ Position-only methods look fine on average but **fail in the tail** (9–16 dB a
 
 <p align="center"><img src="06_figures/fig4_mismatch.png" width="800" alt="Textbook vs real antenna"></p>
 
+**Antenna-induced label change, with the serving sector held fixed** (recomputed from the saved beam powers):
+
+| | All 7,930 users | 1,921 held-out users |
+|---|---|---|
+| Serving sector changes if each antenna picks its own best sector | 7.9 % | 4.8 % |
+| Best-beam index changes, as in the first version of this README (mixes in sector changes) | 11.8 % | 9.3 % |
+| **Best beam changes, sector fixed** | **4.3 %** | **4.7 %** |
+| Keeping the textbook-optimal beam costs > 1 dB on the HFSS antenna | 2.6 % | 3.3 % |
+| Mean / 99th-percentile loss from keeping it | 0.15 / 6.8 dB | 0.19 / 7.8 dB |
+
 **Findings:**
+- **Deployment drop:** the *same* textbook-trained model loses **1.3 points** top-1 on the real antenna (79.1 → 77.8 %). The 3.3-point figure is the gap to a model trained on the real antenna (81.1 %).
+- **Average vs tail:** the average effect is small, but the tail is not. A few % of users lose more than 1 dB, up to about 8 dB.
 - Pretraining on the textbook antenna beats training from scratch by **9–25 points**.
-- Naive fine-tuning does **not** close the gap. It is slightly worse at 5–10 % real data, and it does not reach the fully real-trained model at 20 %. Better transfer (layer freezing, a lower learning rate) is the next step.
+- Naive fine-tuning only partly closes the gap. At 20 % real data it recovers about 45 % of the accuracy gap and 50 % of the mean-loss gap. At 5–10 % it has lower top-1 accuracy than no fine-tuning, though it improves mean loss. This is one split and one seed. Better transfer (layer freezing, a lower learning rate) is the next step.
 
 ---
 
