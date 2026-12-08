@@ -4,13 +4,14 @@
 
 **Full-wave antenna design (Ansys HFSS) → ray-traced city twin (NVIDIA Sionna RT) → AI beam management (3GPP Rel-18 style)**
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Sionna RT](https://img.shields.io/badge/NVIDIA-Sionna%20RT%202.2-76B900?logo=nvidia&logoColor=white)
-![Ansys HFSS](https://img.shields.io/badge/Ansys-HFSS%202025%20R2-FFB71B)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-5.2-E87D0D?logo=blender&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Simulation](https://img.shields.io/badge/results-simulation%20only-lightgrey)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Sionna RT](https://img.shields.io/badge/NVIDIA%20Sionna%20RT-2.2.1-76B900?logo=nvidia&logoColor=white)](https://nvlabs.github.io/sionna/)
+[![Ansys HFSS](https://img.shields.io/badge/Ansys%20HFSS-2025%20R2-FFB71B)](https://www.ansys.com/products/electronics/ansys-hfss)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Blender](https://img.shields.io/badge/Blender-Cycles-F5792A?logo=blender&logoColor=white)](https://www.blender.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Simulation only](https://img.shields.io/badge/data-simulation%20only-lightgrey)](#limits)
 
 <img src="06_figures/hero_antenna.png" width="900" alt="HFSS 5x5 patch array: model, full-wave steered beams, centre element match">
 
@@ -28,8 +29,6 @@ I designed a 7.5 GHz phased-array antenna in **Ansys HFSS**, placed it on roofto
 | 🛡️ **Radome effect (HFSS)** | only **−0.8 dB** of gain, but the matched scan range shrinks from **±45° to ±28°** |
 
 > All results are **simulation**: full-wave EM for the antenna and ray tracing for the city. There is no hardware and there are no field measurements. Assumptions and limits are listed below.
-
-🎬 **60 s explainer clip** (Blender, driven by the real simulation data): `07_video/p1_ai_beams_austin.mp4` (attached to the release).
 
 ---
 
@@ -149,13 +148,19 @@ Position-only methods look fine on average but **fail in the tail** (9–16 dB a
 
 ---
 
-## Quickstart
+## Getting started
+
+**Requirements:** Python 3.12 and an NVIDIA GPU. Windows 11 was used. The antenna stage also needs Ansys
+Electronics Desktop 2025 R2 with a licence. The city and AI stages use the committed HFSS exports, so they need no
+Ansys licence.
 
 ```powershell
-# Windows, Python 3.12, NVIDIA GPU; Ansys Electronics Desktop 2025 R2 + licence only for the HFSS stage
-py -3.12 -m venv $env:USERPROFILE\venvs\p1
-& $env:USERPROFILE\venvs\p1\Scripts\python.exe -m pip install sionna-rt osmnx geopandas trimesh shapely mapbox_earcut pyyaml scikit-learn pandas matplotlib h5py scipy pyaedt scikit-rf
-& $env:USERPROFILE\venvs\p1\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+git clone https://github.com/fidel-makatia/fr3-antenna-to-city-beam-ai.git
+cd fr3-antenna-to-city-beam-ai
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cu124   # CUDA build of PyTorch
 ```
 
 **City + AI only** (uses the committed HFSS element patterns; no Ansys licence needed):
@@ -201,6 +206,7 @@ common/                    config, HFSS pattern loader (Sionna AntennaPattern), 
 06_figures/                all figures (PNG)
 07_video/                  Blender explainer clip
 tests/                     free-space codebook direction / gain test
+requirements.txt           pinned versions (Python 3.12, CUDA 12.4)
 ```
 
 | Figure | Content |
