@@ -106,6 +106,14 @@ Test users are on 18 street segments never seen in training (6,009 training user
 
 HFSS model screenshots are in `01_antenna/hfss/export/*_model.png`. Scene renders are in `02_scene/austin/`.
 
+**60 s explainer clip (Blender 5.2, EEVEE):** `07_video/p1_ai_beams_austin.mp4`. It shows the Austin flyover, the 8×8 panel, an exhaustive 64-beam sweep vs AI (8 wide beams → top-2 narrow), a walk along a held-out street, the SINR map and the results. Every beam direction is a real codebook beam, and every best-beam, AI-pick and loss value comes from the simulation (`07_video/prep_video_data.py` retrains the same model on the same split and reproduces `results.json`). The street shown is the held-out street over 100 m where the best beam changes most (AI top-2 hit 90 % there, including one 11.5 dB miss), not a cherry-picked one. Panels are enlarged for visibility.
+
+```powershell
+python 07_video/prep_video_data.py
+& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P 07_video/make_clip.py   # add "-- --preview" for stills
+ffmpeg -framerate 30 -i 07_video/renders/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 07_video/p1_ai_beams_austin.mp4
+```
+
 ---
 
 ## How to reproduce

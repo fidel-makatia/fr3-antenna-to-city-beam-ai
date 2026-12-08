@@ -23,3 +23,6 @@ __pycache__/
 post/
 07_video/renders/
 07_video/*.blend1
+07_video/*.blend
+07_video/render.log*
+07_video/*.mp4
