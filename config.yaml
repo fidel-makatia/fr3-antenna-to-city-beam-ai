@@ -1,0 +1,95 @@
+# P1 - FR3 antenna -> Austin digital twin -> AI beam management
+# All values are simulation assumptions. Change them here, never in code.
+
+seed: 7
+
+area:
+  name: "Downtown Austin (Congress Ave / 2nd St / Lady Bird Lake edge)"
+  center_lat: 30.2642
+  center_lon: -97.7445
+  half_size_m: 300          # box is 2*half_size on each side
+  default_building_height_m: 12.0
+  level_height_m: 3.5
+  min_building_height_m: 4.0
+
+scene:
+  dir: "02_scene/austin"    # relative to project root
+  building_material: "concrete"
+  building_thickness_m: 0.3
+  ground_material: "medium_dry_ground"
+  water_material: "wet_ground"   # proxy for Lady Bird Lake (ITU has no 'water'); documented limit
+
+sites:
+  # Target points (local metres, x = east, y = north). Each is snapped to the nearest
+  # building whose height is within [min_roof_m, max_roof_m] and within snap_radius_m.
+  targets_xy: [[-150, 120], [170, 90], [0, -150]]
+  min_roof_m: 18
+  max_roof_m: 60
+  snap_radius_m: 120
+  mast_above_roof_m: 3.0
+  fallback_pole_height_m: 30.0
+  sector_azimuths_deg: [30, 150, 270]   # 3 sectors per site
+  downtilt_deg: 8.0
+
+bands:
+  fr1_3p6:
+    label: "3.6 GHz (5G mid-band baseline)"
+    frequency_hz: 3600000000.0
+    bandwidth_hz: 100000000.0
+    tx_power_dbm: 46.0        # per sector, conducted, spread over the bandwidth
+    array: {rows: 4, cols: 8, pattern: "tr38901"}
+  fr3_7p5:
+    label: "7.5 GHz (FR3 candidate 6G band)"
+    frequency_hz: 7500000000.0
+    bandwidth_hz: 200000000.0
+    tx_power_dbm: 46.0
+    array: {rows: 8, cols: 8, pattern: "tr38901"}
+
+noise_figure_db: 7.0
+ue_height_m: 1.5
+
+# The three coverage cases
+cases:
+  - {id: "c1_3p6_tr38901",   band: "fr1_3p6", pattern: "tr38901", label: "3.6 GHz, 38.901 8x4"}
+  - {id: "c2_7p5_tr38901",   band: "fr3_7p5", pattern: "tr38901", label: "7.5 GHz, 38.901 8x8"}
+  - {id: "c3_7p5_hfss",      band: "fr3_7p5", pattern: "hfss",    label: "7.5 GHz, HFSS 8x8 + radome"}
+
+antenna:
+  # Far-field table exported from HFSS (see 01_antenna/HFSS_GUIDE.md for the required frame and columns).
+  # Until the real export exists, 01_antenna/make_placeholder_pattern.py writes an analytic stand-in here.
+  hfss_far_field_csv: "01_antenna/hfss/element_pattern_7p5GHz_radome.csv"
+  # How |rE| is turned into gain:
+  #   "efficiency": renormalise so total radiated power = efficiency (shape from HFSS, level from this number)
+  #   "absolute":   HFSS exported rE for a known accepted/incident power -> gain = 2*pi*|rE|^2 / (eta0 * P)
+  normalisation: "absolute"
+  efficiency: 0.74                   # used only for "efficiency" mode (placeholder); HFSS export is absolute realized gain
+  input_power_w: 1.0                 # used only for "absolute"
+  placeholder: false                 # set false once the CSV is a real HFSS export
+
+ray_tracing:
+  max_depth: 3
+  samples_per_tx: 2000000
+  diffraction: true
+  refraction: false
+  cell_size_m: 4.0
+
+coverage:
+  sinr_thresholds_db: [0, 10, 20]
+
+dataset:
+  num_users: 8000
+  lateral_offset_m: 6.0         # users sampled within +/- this of street centre lines
+  batch_users: 400
+  num_subcarriers: 16           # frequency points across the band for wideband beam power
+  min_snr_db: -5.0              # users below this on their best beam are "outage", excluded from beam AI
+  test_fraction: 0.2            # fraction of street segments held out
+
+codebook:
+  set_a: {az: 8, el: 8}         # 64 narrow DFT beams (full 8x8)
+  set_b: {az: 4, el: 2, sub_cols: 4, sub_rows: 2}   # 8 wide beams from a 2x4 sub-array
+
+beam_ai:
+  topk_max: 8
+  mlp: {hidden: [128, 128], epochs: 150, lr: 0.002, batch: 256, weight_decay: 1.0e-4}
+  finetune_fractions: [0.05, 0.10, 0.20]
+  knn_k: 5

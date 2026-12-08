@@ -1,0 +1,81 @@
+{
+  "model": "full-load, best-beam serving, beam-averaged interference from all other sectors",
+  "quick": false,
+  "cases": {
+    "c1_3p6_tr38901": {
+      "label": "3.6 GHz, 38.901 8x4",
+      "outdoor": {
+        "cells": 14563,
+        "median_sinr_db": 24.7,
+        "p5_sinr_db": 10.4,
+        "median_snr_db": 54.0,
+        "p5_snr_db": 19.2,
+        "pct_sinr_ge_0dB": 97.7,
+        "pct_sinr_ge_10dB": 95.6,
+        "pct_sinr_ge_20dB": 61.8,
+        "pct_snr_ge_0dB": 97.7
+      },
+      "street": {
+        "cells": 5534,
+        "median_sinr_db": 26.2,
+        "p5_sinr_db": 11.7,
+        "median_snr_db": 59.4,
+        "p5_snr_db": 25.1,
+        "pct_sinr_ge_0dB": 98.6,
+        "pct_sinr_ge_10dB": 97.0,
+        "pct_sinr_ge_20dB": 67.8,
+        "pct_snr_ge_0dB": 98.6
+      }
+    },
+    "c2_7p5_tr38901": {
+      "label": "7.5 GHz, 38.901 8x8",
+      "outdoor": {
+        "cells": 14563,
+        "median_sinr_db": 26.1,
+        "p5_sinr_db": 10.9,
+        "median_snr_db": 47.3,
+        "p5_snr_db": 11.7,
+        "pct_sinr_ge_0dB": 97.1,
+        "pct_sinr_ge_10dB": 95.4,
+        "pct_sinr_ge_20dB": 66.7,
+        "pct_snr_ge_0dB": 97.1
+      },
+      "street": {
+        "cells": 5534,
+        "median_sinr_db": 27.6,
+        "p5_sinr_db": 13.1,
+        "median_snr_db": 52.6,
+        "p5_snr_db": 17.8,
+        "pct_sinr_ge_0dB": 98.0,
+        "pct_sinr_ge_10dB": 96.9,
+        "pct_sinr_ge_20dB": 72.6,
+        "pct_snr_ge_0dB": 98.0
+      }
+    },
+    "c3_7p5_hfss": {
+      "label": "7.5 GHz, HFSS 8x8 + radome",
+      "outdoor": {
+        "cells": 14563,
+        "median_sinr_db": 24.6,
+        "p5_sinr_db": 11.7,
+        "median_snr_db": 48.6,
+        "p5_snr_db": 15.5,
+        "pct_sinr_ge_0dB": 97.4,
+        "pct_sinr_ge_10dB": 96.1,
+        "pct_sinr_ge_20dB": 66.3,
+        "pct_snr_ge_0dB": 97.4
+      },
+      "street": {
+        "cells": 5534,
+        "median_sinr_db": 25.9,
+        "p5_sinr_db": 13.0,
+        "median_snr_db": 53.2,
+        "p5_snr_db": 21.2,
+        "pct_sinr_ge_0dB": 98.6,
+        "pct_sinr_ge_10dB": 97.4,
+        "pct_sinr_ge_20dB": 70.3,
+        "pct_snr_ge_0dB": 98.6
+      }
+    }
+  }
+}

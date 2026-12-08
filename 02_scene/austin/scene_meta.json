@@ -1,0 +1,39 @@
+{
+  "area": "Downtown Austin (Congress Ave / 2nd St / Lady Bird Lake edge)",
+  "crs": "EPSG:32614",
+  "origin_utm": [
+    620772.8229960696,
+    3348728.398208375
+  ],
+  "center_latlon": [
+    30.2642,
+    -97.7445
+  ],
+  "half_size_m": 300,
+  "num_buildings": 68,
+  "num_triangles": 2588,
+  "height_sources": {
+    "coa_2013": 42,
+    "default": 19,
+    "osm_height": 2,
+    "osm_for_coa": 2,
+    "osm_levels": 2,
+    "osm_building_part": 1
+  },
+  "height_stats_m": {
+    "count": 68.0,
+    "mean": 42.98815905882354,
+    "std": 52.387593021262674,
+    "min": 5.221224,
+    "25%": 12.0,
+    "50%": 15.604236,
+    "75%": 43.57497000000001,
+    "max": 216.0
+  },
+  "water_area_m2": 59012.36637617281,
+  "num_street_segments": 95,
+  "data": [
+    "(c) OpenStreetMap contributors, ODbL",
+    "City of Austin Open Data: Building Footprints Year 2013 (3qcc-8uhz)"
+  ]
+}

@@ -1,0 +1,25 @@
+# downloaded / regenerable
+02_scene/osm_cache/
+02_scene/coa_cache/
+__pycache__/
+*.pyc
+
+# large generated data (regenerate with run_all.ps1 / run_hfss.py)
+*.npz
+*.svg
+
+# licensed tool files and HFSS working data
+*.aedt
+*.aedt.lock
+*.aedtresults/
+*.pyaedt/
+*.sldprt
+*.sldasm
+
+# logs (contain local machine paths / user names)
+*.log
+
+# drafts and local video work
+post/
+07_video/renders/
+07_video/*.blend1

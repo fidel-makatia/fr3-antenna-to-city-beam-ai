@@ -1,0 +1,22 @@
+{
+  "num_users": 7969,
+  "num_segments": 89,
+  "frequency_hz": 7500000000.0,
+  "bandwidth_hz": 200000000.0,
+  "noise_dbm": -83.98970004336019,
+  "num_sectors": 9,
+  "set_a_beams": 64,
+  "set_b_beams": 8,
+  "median_best_snr_db": {
+    "tr38901": 53.1,
+    "hfss": 52.6
+  },
+  "pct_outage(best SNR < min_snr)": {
+    "tr38901": 0.5,
+    "hfss": 0.4
+  },
+  "los_fraction_serving": {
+    "tr38901": 0.805,
+    "hfss": 0.805
+  }
+}

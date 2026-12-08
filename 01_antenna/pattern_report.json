@@ -1,0 +1,24 @@
+{
+  "placeholder": false,
+  "radome": {
+    "peak_gain_dBi_table": 5.67,
+    "boresight_gain_dBi_sionna": 3.36,
+    "hpbw_az_deg": 92.5,
+    "hpbw_el_deg": 88.0,
+    "efficiency_from_table": 0.767,
+    "front_to_back_dB": 15.8
+  },
+  "no_radome": {
+    "peak_gain_dBi_table": 5.77,
+    "boresight_gain_dBi_sionna": 4.19,
+    "hpbw_az_deg": 105.5,
+    "hpbw_el_deg": 101.0,
+    "efficiency_from_table": 0.884,
+    "front_to_back_dB": 14.5
+  },
+  "tr38901": {
+    "peak_gain_dBi": 8.0,
+    "hpbw_az_deg": 65.0,
+    "hpbw_el_deg": 65.0
+  }
+}
