@@ -13,6 +13,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Simulation only](https://img.shields.io/badge/data-simulation%20only-lightgrey)](#limits)
 
+<img src="docs/preview.gif" width="720" alt="Animated preview: AI beam selection over a photoreal downtown Austin">
+
+<sub>Preview of the 60 s explainer video. <a href="07_video/p1_ai_beams_austin_real.mp4">Watch the full video (MP4)</a>.</sub>
+
 <img src="06_figures/hero_antenna.png" width="900" alt="HFSS 5x5 patch array: model, full-wave steered beams, centre element match">
 
 </div>
@@ -183,8 +187,9 @@ python 06_figures/hfss_figures.py                # figA-figE, hero_antenna
 
 ```powershell
 python 07_video/prep_video_data.py
-& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P 07_video/make_clip.py   # "-- --preview" for stills
-ffmpeg -framerate 30 -i 07_video/renders/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 07_video/p1_ai_beams_austin.mp4
+python 07_video/prep_context.py      # USDA NAIP aerial imagery + OpenStreetMap skyline (visual context only)
+& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P 07_video/make_clip_real.py -- --pct 67 --samples 20 --fstep 2
+python 07_video/composite_real.py    # captions + encode -> 07_video/p1_ai_beams_austin_real.mp4
 ```
 
 The clip is honest by construction:
@@ -294,3 +299,4 @@ Ansys Electronics Desktop 2025 R2 (via PyAEDT 1.11), Sionna RT 2.2.1, Mitsuba 3.
 - OpenStreetMap data © OpenStreetMap contributors, ODbL.
 - City of Austin Open Data: Building Footprints Year 2013 (dataset `3qcc-8uhz`).
 - Ansys, HFSS, NVIDIA, Sionna and Blender are trademarks of their owners. This is a personal project, not affiliated with or endorsed by them.
+- Video only: USDA NAIP aerial imagery via the USGS National Map image service (public domain).
